@@ -1,5 +1,5 @@
 # ==========================================
-# EPYXIS Security System - Global .gitignore
+# EPYXMERKL Security System - Global .gitignore
 # ==========================================
 
 # ------------------------------------------
@@ -15,7 +15,7 @@
 *.crt
 
 # ------------------------------------------
-# Node.js & JavaScript (epyxis-backend / epyxis-app)
+# Node.js & JavaScript (epyxmerkl-backend / epyxmerkl-app)
 # ------------------------------------------
 node_modules/
 **/node_modules/
@@ -24,13 +24,13 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 .pnpm-store/
-/epyxis-app/dist/
-/epyxis-app/dist-ssr/
-/epyxis-app/build/
+/epyxmerkl-app/dist/
+/epyxmerkl-app/dist-ssr/
+/epyxmerkl-app/build/
 *.tsbuildinfo
 
 # ------------------------------------------
-# .NET / C# (epyxis-agent)
+# .NET / C# (epyxmerkl-agent)
 # ------------------------------------------
 bin/
 obj/

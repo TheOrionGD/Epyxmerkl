@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="EPYXIS.png" alt="Epyxis Banner" width="100%" style="border-radius: 12px; margin-bottom: 24px;" />
+  <img src="Epyxmerkl.png" alt="Epyxmerkl Banner" width="100%" style="border-radius: 12px; margin-bottom: 24px;" />
 </p>
 
-<h1 align="center">Epyxis Precision Endpoint Security</h1>
+<h1 align="center">Epyxmerkl Precision Endpoint Security</h1>
 
 <p align="center">
   <strong>Zero-Trust Endpoint Governance, Windows Host Hardening, & Multi-Tenant SaaS Platform</strong>
@@ -27,17 +27,17 @@
 - [2. System Architecture & Component Topography](#2-system-architecture--component-topography)
   - [2.1 Architecture Diagram](#21-architecture-diagram)
   - [2.2 Sub-System Boundaries & Communications](#22-sub-system-boundaries--communications)
-- [3. Epyxis Windows Endpoint Agent (`epyxis-agent`)](#3-epyxis-windows-endpoint-agent-epyxis-agent)
+- [3. Epyxmerkl Windows Endpoint Agent (`Epyxmerkl-agent`)](#3-Epyxmerkl-windows-endpoint-agent-Epyxmerkl-agent)
   - [3.1 Architecture: Service vs. Tray Decoupling](#31-architecture-service-vs-tray-decoupling)
-  - [3.2 Windows Service Daemon (`EpyxisAgentService`)](#32-windows-service-daemon-epyxisagentservice)
+  - [3.2 Windows Service Daemon (`EpyxmerklAgentService`)](#32-windows-service-daemon-epyxmerklagentservice)
   - [3.3 Integrity Monitor Module (`IntegrityMonitor.cs`)](#33-integrity-monitor-module-integritymonitorcs)
   - [3.4 Application Trust Engine (`TrustEngine.cs`)](#34-application-trust-engine-trustenginecs)
   - [3.5 Cryptographic Key Security & Windows DPAPI (`EnrollmentManager.cs`)](#35-cryptographic-key-security--windows-dpapi-enrollmentmanagercs)
   - [3.6 Local Registry State Schema (`RegistryState.cs`)](#36-local-registry-state-schema-registrystatecs)
   - [3.7 Inter-Process Communication Pipe Protocol (`IpcServer.cs` / `IpcClient.cs`)](#37-inter-process-communication-pipe-protocol-ipcservercs--ipcclientcs)
-  - [3.8 Transparency UI & Kiosk-Grade Disclosure (`EpyxisAgentTray`)](#38-transparency-ui--kiosk-grade-disclosure-epyxisagenttray)
+  - [3.8 Transparency UI & Kiosk-Grade Disclosure (`EpyxmerklAgentTray`)](#38-transparency-ui--kiosk-grade-disclosure-epyxmerklagenttray)
   - [3.9 Agent Build & Packaging Specifications](#39-agent-build--packaging-specifications)
-- [4. Epyxis Backend Core Service (`epyxis-backend`)](#4-epyxis-backend-core-service-epyxis-backend)
+- [4. Epyxmerkl Backend Core Service (`Epyxmerkl-backend`)](#4-Epyxmerkl-backend-core-service-Epyxmerkl-backend)
   - [4.1 Server Lifecycle & In-Memory MongoDB Fallback](#41-server-lifecycle--in-memory-mongodb-fallback)
   - [4.2 Data Models & Schema Design](#42-data-models--schema-design)
   - [4.3 Authentication & Authorization Middleware](#43-authentication--authorization-middleware)
@@ -50,7 +50,7 @@
     - [4.4.6 Provider Oversight Administration (`/api/provider`)](#446-provider-oversight-administration-apiprovider)
     - [4.4.7 Team Governance & Audit Trail (`/api/team`)](#447-team-governance--audit-trail-apiteam)
     - [4.4.8 Tenant Policies & Publisher Allowlist (`/api/tenants`)](#448-tenant-policies--publisher-allowlist-apitenants)
-- [5. Epyxis Frontend Web Application (`epyxis-app`)](#5-epyxis-frontend-web-application-epyxis-app)
+- [5. Epyxmerkl Frontend Web Application (`Epyxmerkl-app`)](#5-Epyxmerkl-frontend-web-application-Epyxmerkl-app)
   - [5.1 Technology Stack & Render Pipeline](#51-technology-stack--render-pipeline)
   - [5.2 Routing Topology](#52-routing-topology)
   - [5.3 WebGL 3D Kinetic Sculpture Engine](#53-webgl-3d-kinetic-sculpture-engine)
@@ -79,9 +79,9 @@
 
 ## 1. Executive System Overview
 
-**Epyxis** is an enterprise-grade, multi-tenant endpoint governance and defensive security platform engineered to resolve the operational tension between organizational endpoint visibility and end-user personal privacy.
+**Epyxmerkl** is an enterprise-grade, multi-tenant endpoint governance and defensive security platform engineered to resolve the operational tension between organizational endpoint visibility and end-user personal privacy.
 
-Unlike traditional enterprise spyware or invasive endpoint management tooling, Epyxis enforces an immutable boundary: **it audits system posture, software integrity, and hardware interfaces without capturing keystroke content, screen buffers, browsing history, or personal files**.
+Unlike traditional enterprise spyware or invasive endpoint management tooling, Epyxmerkl enforces an immutable boundary: **it audits system posture, software integrity, and hardware interfaces without capturing keystroke content, screen buffers, browsing history, or personal files**.
 
 ### Primary Problems Solved
 
@@ -95,11 +95,11 @@ Unlike traditional enterprise spyware or invasive endpoint management tooling, E
 
 ## 2. System Architecture & Component Topography
 
-The Epyxis ecosystem is distributed across three decoupled sub-projects:
+The Epyxmerkl ecosystem is distributed across three decoupled sub-projects:
 
-1. **`epyxis-agent`**: A dual-process Windows application written in C# (.NET 8) comprising an elevated background Windows Service daemon (`EpyxisAgentService`) running under `LocalSystem`, and an interactive user-mode System Tray transparency application (`EpyxisAgentTray`) communicating exclusively over secure Named Pipes.
-2. **`epyxis-backend`**: A Node.js/Express 5 REST API microservice backed by MongoDB (with an automatic zero-dependency in-memory fallback), providing high-throughput telemetry ingestion, JWT authentication, tenant isolation, and administrative control planes.
-3. **`epyxis-app`**: A reactive web application built with React 19, Vite, and Tailwind CSS v4, featuring a 3D WebGL kinetic sculpture powered by Three.js, real-time SOC dashboard telemetry, and interactive role-based access control.
+1. **`Epyxmerkl-agent`**: A dual-process Windows application written in C# (.NET 8) comprising an elevated background Windows Service daemon (`EpyxmerklAgentService`) running under `LocalSystem`, and an interactive user-mode System Tray transparency application (`EpyxmerklAgentTray`) communicating exclusively over secure Named Pipes.
+2. **`Epyxmerkl-backend`**: A Node.js/Express 5 REST API microservice backed by MongoDB (with an automatic zero-dependency in-memory fallback), providing high-throughput telemetry ingestion, JWT authentication, tenant isolation, and administrative control planes.
+3. **`Epyxmerkl-app`**: A reactive web application built with React 19, Vite, and Tailwind CSS v4, featuring a 3D WebGL kinetic sculpture powered by Three.js, real-time SOC dashboard telemetry, and interactive role-based access control.
 
 ### 2.1 Architecture Diagram
 
@@ -107,33 +107,33 @@ The Epyxis ecosystem is distributed across three decoupled sub-projects:
 graph TB
     subgraph Windows Endpoint Host ["Windows Endpoint Host (Windows 10 / 11 / Server)"]
         subgraph User Session ["Interactive User Session (Desktop)"]
-            Tray["EpyxisAgentTray.exe<br/>(WinForms System Tray App)"]
+            Tray["EpyxmerklAgentTray.exe<br/>(WinForms System Tray App)"]
             Kiosk["FirstRunNoticeForm<br/>(Unbypassable Kiosk Notice)"]
             EnrollForm["EnrollmentForm<br/>(Token + Hostname Setup)"]
             StatusForm["AgentStatusForm<br/>(Live Posture UI)"]
         end
 
         subgraph System Service ["LocalSystem Session 0"]
-            Service["EpyxisAgentService.exe<br/>(Windows Service Daemon)"]
+            Service["EpyxmerklAgentService.exe<br/>(Windows Service Daemon)"]
             Monitor["IntegrityMonitor<br/>(Process / Driver / Task / Service / Startup)"]
             TrustEngine["TrustEngine<br/>(WinVerifyTrust + Authenticode + Score)"]
             Poller["StatusPoller<br/>(60s Health Check & Revocation Sync)"]
             EnrollMgr["EnrollmentManager<br/>(DPAPI CryptProtectData)"]
-            RegState["RegistryState<br/>(HKLM\\SOFTWARE\\Epyxis\\Agent)"]
+            RegState["RegistryState<br/>(HKLM\\SOFTWARE\\Epyxmerkl\\Agent)"]
         end
 
-        Tray -- "Named Pipe (\\\\.\\pipe\\EpyxisAgentIPC)<br/>JSON Request/Response" --> Service
+        Tray -- "Named Pipe (\\\\.\\pipe\\EpyxmerklAgentIPC)<br/>JSON Request/Response" --> Service
         EnrollMgr -- "Encrypts API Key" --> RegState
         Service -- "Persists Device State" --> RegState
     end
 
-    subgraph Epyxis Cloud / Server Infrastructure ["Epyxis Cloud / Server Infrastructure"]
-        Backend["Epyxis Backend API Server<br/>(Express 5 / Node.js :5000)"]
+    subgraph Epyxmerkl Cloud / Server Infrastructure ["Epyxmerkl Cloud / Server Infrastructure"]
+        Backend["Epyxmerkl Backend API Server<br/>(Express 5 / Node.js :5000)"]
         DB[(MongoDB 9 / In-Memory MemoryServer)]
     end
 
     subgraph Browser Clients ["Administrative & SOC Web Portals"]
-        WebApp["Epyxis Web Application<br/>(React 19 / Vite / Three.js :5173)"]
+        WebApp["Epyxmerkl Web Application<br/>(React 19 / Vite / Three.js :5173)"]
         SOC["Defensive SOC Dashboard<br/>(Live Telemetry & Process Tree)"]
         ProvAdmin["Provider Admin Portal<br/>(Tenant Approvals & Oversight)"]
         SelfServe["Request Access Portal<br/>(Instant Tenant Provisioning)"]
@@ -156,34 +156,34 @@ graph TB
 
 | Communication Channel | Source | Destination | Protocol / Auth | Purpose |
 | :--- | :--- | :--- | :--- | :--- |
-| **Local Named Pipe** | `EpyxisAgentTray` | `EpyxisAgentService` | `\\.\pipe\EpyxisAgentIPC`<br/>Restricted DACL (LocalSystem + Builtin Users) | Inter-process commands: `getState`, `acknowledgeDisclosure`, `enroll`. |
-| **Local Registry** | `EpyxisAgentService` | Windows Registry | `HKLM\SOFTWARE\Epyxis\Agent`<br/>Read-only for Tray, Write for Service | Persists machine enrollment metadata, disclosure acknowledgment, and DPAPI key blob. |
-| **Agent Ingestion** | `EpyxisAgentService` | `epyxis-backend` | HTTP/1.1 REST<br/>`X-Device-Key: <plaintext-key>` | Ingests process snapshots, startup changes, USB events, behavior metrics, and trust scores. |
-| **Agent Status Poll** | `StatusPoller` | `epyxis-backend` | HTTP/1.1 REST<br/>`X-Device-Key: <plaintext-key>` | Periodic (60s) check-in to verify endpoint status (`active` vs. `revoked`) and update `lastSeenAt`. |
-| **Web App Telemetry** | `epyxis-app` | `epyxis-backend` | HTTP/1.1 REST<br/>`Authorization: Bearer <jwt>` | Powers the live SOC dashboard, tenant administration, audit log queries, and team invites. |
+| **Local Named Pipe** | `EpyxmerklAgentTray` | `EpyxmerklAgentService` | `\\.\pipe\EpyxmerklAgentIPC`<br/>Restricted DACL (LocalSystem + Builtin Users) | Inter-process commands: `getState`, `acknowledgeDisclosure`, `enroll`. |
+| **Local Registry** | `EpyxmerklAgentService` | Windows Registry | `HKLM\SOFTWARE\Epyxmerkl\Agent`<br/>Read-only for Tray, Write for Service | Persists machine enrollment metadata, disclosure acknowledgment, and DPAPI key blob. |
+| **Agent Ingestion** | `EpyxmerklAgentService` | `Epyxmerkl-backend` | HTTP/1.1 REST<br/>`X-Device-Key: <plaintext-key>` | Ingests process snapshots, startup changes, USB events, behavior metrics, and trust scores. |
+| **Agent Status Poll** | `StatusPoller` | `Epyxmerkl-backend` | HTTP/1.1 REST<br/>`X-Device-Key: <plaintext-key>` | Periodic (60s) check-in to verify endpoint status (`active` vs. `revoked`) and update `lastSeenAt`. |
+| **Web App Telemetry** | `Epyxmerkl-app` | `Epyxmerkl-backend` | HTTP/1.1 REST<br/>`Authorization: Bearer <jwt>` | Powers the live SOC dashboard, tenant administration, audit log queries, and team invites. |
 
 ---
 
-## 3. Epyxis Windows Endpoint Agent (`epyxis-agent`)
+## 3. Epyxmerkl Windows Endpoint Agent (`Epyxmerkl-agent`)
 
-The Windows Endpoint Agent resides in `o:\EpyXis\epyxis-agent` and is compiled as a unified Visual Studio solution (`EpyxisAgent.sln`) targeting **.NET 8.0 on Windows (`net8.0-windows`)**.
+The Windows Endpoint Agent resides in `o:\Epyxmerkl\Epyxmerkl-agent` and is compiled as a unified Visual Studio solution (`EpyxmerklAgent.sln`) targeting **.NET 8.0 on Windows (`net8.0-windows`)**.
 
 ### 3.1 Architecture: Service vs. Tray Decoupling
 
 Windows architecture strictly separates Session 0 (non-interactive Windows Services) from interactive user sessions (Session 1+). Attempting to display user interfaces or notification icons directly from a service is blocked by Windows Session 0 Isolation.
 
-Epyxis solves this via a robust two-tier decoupled pattern:
-1. **`EpyxisAgentService`**: Runs continuously as a Windows Service under `NT AUTHORITY\LocalSystem`. It possesses elevated OS privileges necessary to read kernel drivers, query WMI, inspect service controllers, access system run keys, and write to `HKLM`.
-2. **`EpyxisAgentTray`**: Runs in the interactive desktop user session as standard user privilege. It renders the system tray icon, mandatory onboarding disclosure notices, and transparent status windows. It has zero capability to alter security state directly; all actions are proxied via named pipes to the service.
+Epyxmerkl solves this via a robust two-tier decoupled pattern:
+1. **`EpyxmerklAgentService`**: Runs continuously as a Windows Service under `NT AUTHORITY\LocalSystem`. It possesses elevated OS privileges necessary to read kernel drivers, query WMI, inspect service controllers, access system run keys, and write to `HKLM`.
+2. **`EpyxmerklAgentTray`**: Runs in the interactive desktop user session as standard user privilege. It renders the system tray icon, mandatory onboarding disclosure notices, and transparent status windows. It has zero capability to alter security state directly; all actions are proxied via named pipes to the service.
 
-### 3.2 Windows Service Daemon (`EpyxisAgentService`)
+### 3.2 Windows Service Daemon (`EpyxmerklAgentService`)
 
-The service host entry point is defined in [Program.cs](./epyxis-agent/EpyxisAgentService/Program.cs), configuring a Microsoft Extensions Generic Host with `.UseWindowsService()`:
+The service host entry point is defined in [Program.cs](./Epyxmerkl-agent/EpyxmerklAgentService/Program.cs), configuring a Microsoft Extensions Generic Host with `.UseWindowsService()`:
 
 ```csharp
 Host.CreateDefaultBuilder(args)
     .UseWindowsService(options => {
-        options.ServiceName = "EpyxisAgentService";
+        options.ServiceName = "EpyxmerklAgentService";
     })
     .ConfigureServices(services => {
         services.AddHostedService<AgentService>();
@@ -192,7 +192,7 @@ Host.CreateDefaultBuilder(args)
     .Run();
 ```
 
-[AgentService.cs](./epyxis-agent/EpyxisAgentService/AgentService.cs) manages the lifecycle of four core operational engines:
+[AgentService.cs](./Epyxmerkl-agent/EpyxmerklAgentService/AgentService.cs) manages the lifecycle of four core operational engines:
 - `IpcServer`: Launches the named pipe listener for tray communication.
 - `StatusPoller`: Starts status polling against the backend once the device is enrolled.
 - `IntegrityMonitor`: Manages periodic system inspection cycles.
@@ -202,7 +202,7 @@ When enrollment occurs dynamically through the tray app, `IpcServerEvents.OnEnro
 
 ### 3.3 Integrity Monitor Module (`IntegrityMonitor.cs`)
 
-Located at [IntegrityMonitor.cs](./epyxis-agent/EpyxisAgentService/Modules/IntegrityMonitor.cs), this module performs cyclic telemetry polling across five OS subsystems every **5 minutes** (`PollInterval = TimeSpan.FromMinutes(5)`):
+Located at [IntegrityMonitor.cs](./Epyxmerkl-agent/EpyxmerklAgentService/Modules/IntegrityMonitor.cs), this module performs cyclic telemetry polling across five OS subsystems every **5 minutes** (`PollInterval = TimeSpan.FromMinutes(5)`):
 
 #### 1. Process Enumeration
 - Uses `System.Diagnostics.Process.GetProcesses()` combined with WMI (`SELECT ProcessId, ParentProcessId, ExecutablePath FROM Win32_Process`) to map parent-child process hierarchies (PID and PPID).
@@ -239,7 +239,7 @@ To prevent accidental capture of sensitive credentials (tokens, connection strin
 
 ### 3.4 Application Trust Engine (`TrustEngine.cs`)
 
-Located at [TrustEngine.cs](./epyxis-agent/EpyxisAgentService/Modules/TrustEngine.cs), this module calculates a continuous zero-trust score (0–100) for every distinct executable image.
+Located at [TrustEngine.cs](./Epyxmerkl-agent/EpyxmerklAgentService/Modules/TrustEngine.cs), this module calculates a continuous zero-trust score (0–100) for every distinct executable image.
 
 #### Evaluation Pipeline
 
@@ -297,7 +297,7 @@ At startup and refreshed every **6 hours** (`PublisherRefreshInterval`), the Tru
 
 ### 3.5 Cryptographic Key Security & Windows DPAPI (`EnrollmentManager.cs`)
 
-Located at [EnrollmentManager.cs](./epyxis-agent/EpyxisAgentService/EnrollmentManager.cs), this subsystem guarantees that device API keys are never stored in plaintext on disk:
+Located at [EnrollmentManager.cs](./Epyxmerkl-agent/EpyxmerklAgentService/EnrollmentManager.cs), this subsystem guarantees that device API keys are never stored in plaintext on disk:
 
 1. When `EnrollAsync` is called with an enrollment token and hostname, the backend returns a 256-bit cryptographically random plaintext API key.
 2. The key is encrypted immediately using `System.Security.Cryptography.ProtectedData`:
@@ -309,7 +309,7 @@ Located at [EnrollmentManager.cs](./epyxis-agent/EpyxisAgentService/EnrollmentMa
    );
    ```
 3. The encrypted ciphertext blob is written as `REG_BINARY` to:
-   `HKLM\SOFTWARE\Epyxis\Agent\ApiKeyBlob`
+   `HKLM\SOFTWARE\Epyxmerkl\Agent\ApiKeyBlob`
 4. The plaintext byte buffer is explicitly cleared from system RAM:
    ```csharp
    Array.Clear(plainBytes, 0, plainBytes.Length);
@@ -318,7 +318,7 @@ Located at [EnrollmentManager.cs](./epyxis-agent/EpyxisAgentService/EnrollmentMa
 
 ### 3.6 Local Registry State Schema (`RegistryState.cs`)
 
-State is centralized under `HKLM\SOFTWARE\Epyxis\Agent` via [RegistryState.cs](./epyxis-agent/EpyxisAgentService/RegistryState.cs):
+State is centralized under `HKLM\SOFTWARE\Epyxmerkl\Agent` via [RegistryState.cs](./Epyxmerkl-agent/EpyxmerklAgentService/RegistryState.cs):
 
 | Registry Value Name | Type | Written By | Description |
 | :--- | :--- | :--- | :--- |
@@ -334,7 +334,7 @@ State is centralized under `HKLM\SOFTWARE\Epyxis\Agent` via [RegistryState.cs](.
 
 ### 3.7 Inter-Process Communication Pipe Protocol (`IpcServer.cs` / `IpcClient.cs`)
 
-The service hosts a Named Pipe server at `\\.\pipe\EpyxisAgentIPC`.
+The service hosts a Named Pipe server at `\\.\pipe\EpyxmerklAgentIPC`.
 
 #### Security DACL Enforcement
 Access to the named pipe is locked down using `PipeSecurity` to permit exactly two SIDs:
@@ -347,11 +347,11 @@ Over a byte-mode pipe stream, communication utilizes **single-line, newline-deli
 
 ```mermaid
 sequenceDiagram
-    participant Tray as EpyxisAgentTray
-    participant Pipe as Named Pipe (\\.\pipe\EpyxisAgentIPC)
-    participant Service as EpyxisAgentService
+    participant Tray as EpyxmerklAgentTray
+    participant Pipe as Named Pipe (\\.\pipe\EpyxmerklAgentIPC)
+    participant Service as EpyxmerklAgentService
     participant Reg as HKLM Registry
-    participant Backend as Epyxis Backend
+    participant Backend as Epyxmerkl Backend
 
     Note over Tray,Service: 1. Fetch Local State
     Tray->>Pipe: {"command":"getState"}
@@ -377,9 +377,9 @@ sequenceDiagram
     Pipe-->>Tray: Enrollment Confirmed
 ```
 
-### 3.8 Transparency UI & Kiosk-Grade Disclosure (`EpyxisAgentTray`)
+### 3.8 Transparency UI & Kiosk-Grade Disclosure (`EpyxmerklAgentTray`)
 
-Located in `EpyxisAgentTray`, this WinForms application delivers a clear, respectful user experience.
+Located in `EpyxmerklAgentTray`, this WinForms application delivers a clear, respectful user experience.
 
 #### Mandatory Kiosk Disclosure Notice (`FirstRunNoticeForm.cs`)
 On the first execution (when `FirstRunComplete != 1`), the agent displays an unbypassable full-screen notification:
@@ -392,18 +392,18 @@ On the first execution (when `FirstRunComplete != 1`), the agent displays an unb
 - **`SuccessForm.cs`**: Modern confirmation modal showing registration completion.
 - **`AgentStatusForm.cs`**: Accessible from the tray icon menu. Displays real-time device posture: enrollment status (`ACTIVE` vs `REVOKED`), device ID, tenant ID, registration date, and last check-in timestamp.
 - **`MonitoringInfoForm.cs`**: Transparent documentation dialog outlining the non-invasive data boundaries.
-- **`TrayApp.cs`**: Hosts the persistent `NotifyIcon` in the Windows taskbar tray. Right-click options: *What Epyxis monitors*, *Agent status*, and *Contact your IT administrator*. In compliance with security policy, **no pause or disable option exists in user space** (revocation is centrally managed by tenant administrators).
+- **`TrayApp.cs`**: Hosts the persistent `NotifyIcon` in the Windows taskbar tray. Right-click options: *What Epyxmerkl monitors*, *Agent status*, and *Contact your IT administrator*. In compliance with security policy, **no pause or disable option exists in user space** (revocation is centrally managed by tenant administrators).
 
 ### 3.9 Agent Build & Packaging Specifications
 
-#### Service Project (`EpyxisAgentService.csproj`)
+#### Service Project (`EpyxmerklAgentService.csproj`)
 ```xml
 <Project Sdk="Microsoft.NET.Sdk.Worker">
   <PropertyGroup>
     <TargetFramework>net8.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <AssemblyName>EpyxisAgentService</AssemblyName>
+    <AssemblyName>EpyxmerklAgentService</AssemblyName>
     <UseWindowsService>true</UseWindowsService>
   </PropertyGroup>
   <ItemGroup>
@@ -415,15 +415,15 @@ On the first execution (when `FirstRunComplete != 1`), the agent displays an unb
 </Project>
 ```
 
-#### Tray Application (`EpyxisAgentTray.csproj`)
+#### Tray Application (`EpyxmerklAgentTray.csproj`)
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net8.0-windows</TargetFramework>
     <OutputType>WinExe</OutputType>
-    <AssemblyName>EpyxisAgentTray</AssemblyName>
+    <AssemblyName>EpyxmerklAgentTray</AssemblyName>
     <UseWindowsForms>true</UseWindowsForms>
-    <ApplicationIcon>Resources\EpyxisIcon.ico</ApplicationIcon>
+    <ApplicationIcon>Resources\EpyxmerklIcon.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="System.Text.Json" Version="8.0.5" />
@@ -433,17 +433,17 @@ On the first execution (when `FirstRunComplete != 1`), the agent displays an unb
 
 ---
 
-## 4. Epyxis Backend Core Service (`epyxis-backend`)
+## 4. Epyxmerkl Backend Core Service (`Epyxmerkl-backend`)
 
-The Epyxis backend service is implemented in Node.js using **Express 5.2.1** and **Mongoose 9.8.1**, located in `o:\EpyXis\epyxis-backend`.
+The Epyxmerkl backend service is implemented in Node.js using **Express 5.2.1** and **Mongoose 9.8.1**, located in `o:\Epyxmerkl\Epyxmerkl-backend`.
 
 ### 4.1 Server Lifecycle & In-Memory MongoDB Fallback
 
-Database connectivity is managed by [db.js](./epyxis-backend/src/config/db.js):
+Database connectivity is managed by [db.js](./Epyxmerkl-backend/src/config/db.js):
 1. **Primary Connection**: Attempts connection to `process.env.MONGO_URI` with a 5000ms server selection timeout.
 2. **In-Memory Fallback Engine**: If `MONGO_URI` is unset or fails to connect, the server catches the failure and spins up a dedicated `mongodb-memory-server` instance dynamically. This enables running the entire platform locally with zero external database dependencies.
 
-The HTTP application entry point [index.js](./epyxis-backend/index.js) mounts security middleware:
+The HTTP application entry point [index.js](./Epyxmerkl-backend/index.js) mounts security middleware:
 - `helmet()`: HTTP header protection.
 - `cors()`: Cross-Origin Resource Sharing.
 - `express.json()`: Body parser.
@@ -451,7 +451,7 @@ The HTTP application entry point [index.js](./epyxis-backend/index.js) mounts se
 
 ### 4.2 Data Models & Schema Design
 
-#### 1. `Tenant` ([Tenant.js](./epyxis-backend/src/models/Tenant.js))
+#### 1. `Tenant` ([Tenant.js](./Epyxmerkl-backend/src/models/Tenant.js))
 Represents an isolated organizational workspace.
 - `name` (String, required): Organization name.
 - `domain` (String): Corporate domain.
@@ -465,7 +465,7 @@ Represents an isolated organizational workspace.
   - `trustedPublishers` (Array of Strings, default: `Microsoft Corporation`, `Microsoft Windows`, `Microsoft Windows Publisher`, `Google LLC`, `Apple Inc.`).
 - `createdFromRequestId` (ObjectId, ref: `TenantRequest`).
 
-#### 2. `User` ([User.js](./epyxis-backend/src/models/User.js))
+#### 2. `User` ([User.js](./Epyxmerkl-backend/src/models/User.js))
 Tenant members, analysts, and administrators.
 - `tenantId` (ObjectId, ref: `Tenant`, required).
 - `name`, `email`, `username` (Strings, required).
@@ -479,7 +479,7 @@ Tenant members, analysts, and administrators.
   - `{ tenantId: 1, email: 1 }` (unique)
   - `{ tenantId: 1, username: 1 }` (unique)
 
-#### 3. `Device` ([Device.js](./epyxis-backend/src/models/Device.js))
+#### 3. `Device` ([Device.js](./Epyxmerkl-backend/src/models/Device.js))
 Enrolled endpoint workstations.
 - `tenantId` (ObjectId, ref: `Tenant`, required, indexed).
 - `hostname` (String, required).
@@ -489,7 +489,7 @@ Enrolled endpoint workstations.
 - `enrolledAt`, `lastSeenAt` (Dates).
 - `disclosureAcknowledgedAt` (Date): Server-side verifiable proof of employee privacy notice acceptance.
 
-#### 4. `TrustScore` ([TrustScore.js](./epyxis-backend/src/models/TrustScore.js))
+#### 4. `TrustScore` ([TrustScore.js](./Epyxmerkl-backend/src/models/TrustScore.js))
 Evaluated software binaries per endpoint.
 - `tenantId`, `deviceId` (ObjectIds, required).
 - `sha256` (String, required): 64-character lowercase hex digest.
@@ -501,14 +501,14 @@ Evaluated software binaries per endpoint.
 - `evaluatedAt` (Date, default `Date.now`).
 - **Compound Unique Index**: `{ deviceId: 1, sha256: 1 }` (ensures idempotency).
 
-#### 5. `DeviceEvent` ([DeviceEvent.js](./epyxis-backend/src/models/DeviceEvent.js))
+#### 5. `DeviceEvent` ([DeviceEvent.js](./Epyxmerkl-backend/src/models/DeviceEvent.js))
 Ingested operating system events.
 - `tenantId`, `deviceId` (ObjectIds, required).
 - `eventType` (String): e.g. `process_snapshot`, `process_start`, `process_stop`, `startup_snapshot`, `service_snapshot`, `driver_snapshot`.
 - `payload` (Object): Whitelisted event-specific metadata.
 - `createdAt` (Date, indexed).
 
-#### 6. `UsbEvent` ([UsbEvent.js](./epyxis-backend/src/models/UsbEvent.js))
+#### 6. `UsbEvent` ([UsbEvent.js](./Epyxmerkl-backend/src/models/UsbEvent.js))
 Hardware connection audit events.
 - `tenantId`, `deviceId` (ObjectIds, required).
 - `vendorId` (String), `productId` (String).
@@ -517,14 +517,14 @@ Hardware connection audit events.
 - `trusted` (Boolean, default false).
 - `firstSeenAt`, `createdAt` (Dates).
 
-#### 7. `BehaviorMetric` ([BehaviorMetric.js](./epyxis-backend/src/models/BehaviorMetric.js))
+#### 7. `BehaviorMetric` ([BehaviorMetric.js](./Epyxmerkl-backend/src/models/BehaviorMetric.js))
 User activity cadence tracking.
 - `tenantId`, `deviceId` (ObjectIds, required).
 - `userSessionDate` (Date).
 - `activeAppSeconds`, `focusSwitchCount` (Numbers).
 - `keyboardActivityCount` (Number, default 0): **Strictly the count of keystrokes—never character values or textual content**.
 
-#### 8. `AuditLog` ([AuditLog.js](./epyxis-backend/src/models/AuditLog.js))
+#### 8. `AuditLog` ([AuditLog.js](./Epyxmerkl-backend/src/models/AuditLog.js))
 Immutable compliance audit records.
 - `tenantId` (ObjectId, ref: `Tenant`, required).
 - `actorUserId` (ObjectId, ref: `User`).
@@ -532,22 +532,22 @@ Immutable compliance audit records.
 - `targetUserId` (ObjectId, ref: `User`).
 - `metadata` (Mixed Object).
 
-#### 9. `ProviderUser` ([ProviderUser.js](./epyxis-backend/src/models/ProviderUser.js))
+#### 9. `ProviderUser` ([ProviderUser.js](./Epyxmerkl-backend/src/models/ProviderUser.js))
 Root platform administrators with global oversight capabilities.
 
-#### 10. `TenantRequest` ([TenantRequest.js](./epyxis-backend/src/models/TenantRequest.js))
+#### 10. `TenantRequest` ([TenantRequest.js](./Epyxmerkl-backend/src/models/TenantRequest.js))
 Enterprise onboarding requests awaiting provider review.
 
-#### 11. `Alert` ([Alert.js](./epyxis-backend/src/models/Alert.js))
+#### 11. `Alert` ([Alert.js](./Epyxmerkl-backend/src/models/Alert.js))
 Security alerts categorized by severity (`low`, `medium`, `high`, `critical`).
 
 ### 4.3 Authentication & Authorization Middleware
 
-Defined across [authMiddleware.js](./epyxis-backend/src/middleware/authMiddleware.js) and [deviceAuthMiddleware.js](./epyxis-backend/src/middleware/deviceAuthMiddleware.js):
+Defined across [authMiddleware.js](./Epyxmerkl-backend/src/middleware/authMiddleware.js) and [deviceAuthMiddleware.js](./Epyxmerkl-backend/src/middleware/deviceAuthMiddleware.js):
 
 #### 1. User JWT Protection (`protect`)
 - Validates standard `Authorization: Bearer <token>` headers.
-- Verifies tokens using `JWT_SECRET` (configured via [jwtConfig.js](./epyxis-backend/src/config/jwtConfig.js)).
+- Verifies tokens using `JWT_SECRET` (configured via [jwtConfig.js](./Epyxmerkl-backend/src/config/jwtConfig.js)).
 - Hydrates `req.user` with tenant boundaries (`tenantId`) and role attributes.
 
 #### 2. Role Enforcement (`admin`)
@@ -642,9 +642,9 @@ Restricted to `ProviderUser` credentials:
 
 ---
 
-## 5. Epyxis Frontend Web Application (`epyxis-app`)
+## 5. Epyxmerkl Frontend Web Application (`Epyxmerkl-app`)
 
-The frontend application in `o:\EpyXis\epyxis-app` is a single-page application built on **React 19.2.7**, **Vite 8.1.1**, and **Tailwind CSS v4.3.3**.
+The frontend application in `o:\Epyxmerkl\Epyxmerkl-app` is a single-page application built on **React 19.2.7**, **Vite 8.1.1**, and **Tailwind CSS v4.3.3**.
 
 ### 5.1 Technology Stack & Render Pipeline
 
@@ -657,7 +657,7 @@ The frontend application in `o:\EpyXis\epyxis-app` is a single-page application 
 
 ### 5.2 Routing Topology
 
-Declared in [App.jsx](./epyxis-app/src/App.jsx):
+Declared in [App.jsx](./Epyxmerkl-app/src/App.jsx):
 
 ```
 /                   -> HomePage (Hero, WebGL Sculpture, Capabilities, Telemetry Preview)
@@ -674,14 +674,14 @@ Declared in [App.jsx](./epyxis-app/src/App.jsx):
 
 ### 5.3 WebGL 3D Kinetic Sculpture Engine
 
-The backdrop of the application renders an interactive 3D WebGL scene managed by [CanvasContainer.jsx](./epyxis-app/src/components/3d/CanvasContainer.jsx) and [KineticSculpture.jsx](./epyxis-app/src/components/3d/KineticSculpture.jsx):
+The backdrop of the application renders an interactive 3D WebGL scene managed by [CanvasContainer.jsx](./Epyxmerkl-app/src/components/3d/CanvasContainer.jsx) and [KineticSculpture.jsx](./Epyxmerkl-app/src/components/3d/KineticSculpture.jsx):
 - **Dynamic Geometric Rings**: Nested metallic rings rotating along complementary axes with mouse parallax tracking.
 - **Physical Glass Lens**: Rendered using `@react-three/drei`'s `MeshTransmissionMaterial` with dynamic chromatic aberration, thickness, and volumetric distortion.
 - **Route-Aware Morphing**: The sculpture smoothly interpolates position, scale, and explosion offsets based on scroll progress and active route (`/modules` explodes rings outward; `/architecture` shifts left; `/privacy` rotates the glass lens forward as a shield; `/dashboard` enters macro focus).
 
 ### 5.4 Role-Based Access Control Matrix (`RbacContext.jsx`)
 
-User roles and permissions are defined in [RbacContext.jsx](./epyxis-app/src/context/RbacContext.jsx):
+User roles and permissions are defined in [RbacContext.jsx](./Epyxmerkl-app/src/context/RbacContext.jsx):
 
 | Permission String | System Provider (Level 1) | Tenant Admin (Level 2) | SOC Analyst (Level 3) | Tenant Member (Level 4) |
 | :--- | :---: | :---: | :---: | :---: |
@@ -697,18 +697,18 @@ User roles and permissions are defined in [RbacContext.jsx](./epyxis-app/src/con
 | `EXPORT_REPORTS` | ✅ | ✅ | ✅ | ✅ |
 | `VERIFY_AUDIT_LOGS` | ✅ | ✅ | ✅ | ❌ |
 
-When a user attempts an unauthorized action, `checkPermissionOrGuard()` halts execution and presents [RbacGuardModal.jsx](./epyxis-app/src/components/common/RbacGuardModal.jsx), detailing the required permission and why the user's role is restricted.
+When a user attempts an unauthorized action, `checkPermissionOrGuard()` halts execution and presents [RbacGuardModal.jsx](./Epyxmerkl-app/src/components/common/RbacGuardModal.jsx), detailing the required permission and why the user's role is restricted.
 
 ### 5.5 Defensive Security Operations Center (SOC)
 
-Managed in [LiveDashboardContent.jsx](./epyxis-app/src/components/dashboard/LiveDashboardContent.jsx), the dashboard provides real-time visibility across 10 security capabilities:
+Managed in [LiveDashboardContent.jsx](./Epyxmerkl-app/src/components/dashboard/LiveDashboardContent.jsx), the dashboard provides real-time visibility across 10 security capabilities:
 
 ```
 [Overview]  [Processes]  [ETW Stream]  [USB Hardware]  [Persistence]  [Drivers]  [Audit Trail]  [Team]  [Settings]  [Reports]
 ```
 
-1. **Process Hierarchy Tree**: Uses `buildProcessTree()` in [securityEngine.js](./epyxis-app/src/services/securityEngine.js) to convert flat process lists into parent-child visual execution graphs.
-2. **Authenticode Certificate Inspector**: Clicking "Inspect Cert" opens [CertificateInspectorModal.jsx](./epyxis-app/src/components/dashboard/CertificateInspectorModal.jsx), displaying Root CA, Intermediate CA, Leaf Subject CN, serial number, and hash algorithms.
+1. **Process Hierarchy Tree**: Uses `buildProcessTree()` in [securityEngine.js](./Epyxmerkl-app/src/services/securityEngine.js) to convert flat process lists into parent-child visual execution graphs.
+2. **Authenticode Certificate Inspector**: Clicking "Inspect Cert" opens [CertificateInspectorModal.jsx](./Epyxmerkl-app/src/components/dashboard/CertificateInspectorModal.jsx), displaying Root CA, Intermediate CA, Leaf Subject CN, serial number, and hash algorithms.
 3. **ETW Kernel Stream Monitor**: Displays Event Tracing for Windows feeds with real-time streaming toggles and severity filters.
 4. **USB HID Hardware Quarantine**: Real-time listing of plugged devices with instant toggle between `Whitelisted` and `Quarantined`.
 5. **Startup Persistence Inspector**: Lists registry run values and scheduled tasks with enable/disable administrative toggles.
@@ -716,7 +716,7 @@ Managed in [LiveDashboardContent.jsx](./epyxis-app/src/components/dashboard/Live
 
 ### 5.6 Cryptographic Audit Ledger & Merkle Verification Engine
 
-In [securityEngine.js](./epyxis-app/src/services/securityEngine.js), every administrative action taken in the SOC (process killed, USB quarantined, persistence disabled) is recorded in an immutable ledger:
+In [securityEngine.js](./Epyxmerkl-app/src/services/securityEngine.js), every administrative action taken in the SOC (process killed, USB quarantined, persistence disabled) is recorded in an immutable ledger:
 
 ```javascript
 export function createLedgerEntry(prevHash, index, actor, role, action, details, target) {
@@ -753,7 +753,7 @@ Vector 5: Critical ETW Events        Weight: 15   (3.0 pts per Critical/Warning 
 
 ### 5.8 Compliance Audit Report Generator
 
-Managed in [AuditReportGenerator.jsx](./epyxis-app/src/components/dashboard/AuditReportGenerator.jsx):
+Managed in [AuditReportGenerator.jsx](./Epyxmerkl-app/src/components/dashboard/AuditReportGenerator.jsx):
 - Generates formal Executive Compliance & Endpoint Audit Reports.
 - Includes cryptographic verification proofs, system posture summaries, and hardware inventories.
 - Exports audit data directly to CSV format via `exportTelemetryCsv()`.
@@ -764,13 +764,13 @@ Managed in [AuditReportGenerator.jsx](./epyxis-app/src/components/dashboard/Audi
 
 ### 6.1 The Non-Invasive Telemetry Contract
 
-Epyxis adheres to an explicit design principle: **workplace security does not require mass surveillance**. 
+Epyxmerkl adheres to an explicit design principle: **workplace security does not require mass surveillance**. 
 
-Invasion of privacy introduces severe liability under GDPR, CCPA, and labor regulations. Epyxis proves endpoint integrity purely through executable verification, configuration drift auditing, and hardware fingerprinting.
+Invasion of privacy introduces severe liability under GDPR, CCPA, and labor regulations. Epyxmerkl proves endpoint integrity purely through executable verification, configuration drift auditing, and hardware fingerprinting.
 
 ### 6.2 Monitored vs. Prohibited Data Matrix
 
-| Dimension | What Epyxis Audits (Permitted) | What Epyxis NEVER Audits (Strictly Prohibited) |
+| Dimension | What Epyxmerkl Audits (Permitted) | What Epyxmerkl NEVER Audits (Strictly Prohibited) |
 | :--- | :--- | :--- |
 | **Keyboard Input** | Aggregate count of key presses per session (`keyboardActivityCount`). | Keystroke characters, strings, passwords, or typed content. Zero keylogging. |
 | **Display & Media** | Active window title metadata and application focus durations. | Screen recordings, periodic screenshots, webcam feeds, or microphone audio. |
@@ -801,7 +801,7 @@ sequenceDiagram
     API->>DB: Hash password with bcrypt
     API->>DB: Create User (role: owner, status: active)
     API->>DB: Create TenantRequest (status: approved)
-    API->>API: Generate 30-day JWT + Token (epyxis-token-tenantId-rand)
+    API->>API: Generate 30-day JWT + Token (Epyxmerkl-token-tenantId-rand)
     API-->>Web: Return { tenant, user, token, enrollmentToken }
     Web-->>Admin: Displays Instant Workspace Dashboard + Copies Enrollment Token
 ```
@@ -812,8 +812,8 @@ sequenceDiagram
 sequenceDiagram
     autonumber
     actor Tech as Workstation User / Admin
-    participant Tray as EpyxisAgentTray
-    participant Service as EpyxisAgentService
+    participant Tray as EpyxmerklAgentTray
+    participant Service as EpyxmerklAgentService
     participant Backend as Backend (/api/devices/enroll)
     participant Reg as HKLM Registry
 
@@ -872,7 +872,7 @@ sequenceDiagram
 5. Next time `StatusPoller` fires its 60-second cycle:
    - Calls `GET /api/devices/me/status`.
    - Backend responds with `{"status": "revoked"}`.
-   - StatusPoller writes `"Status" = "revoked"` to `HKLM\SOFTWARE\Epyxis\Agent`.
+   - StatusPoller writes `"Status" = "revoked"` to `HKLM\SOFTWARE\Epyxmerkl\Agent`.
 6. When the user opens the tray menu **"Agent status"**, `AgentStatusForm` highlights an orange alert:
    *⚠ This device has been revoked by your IT administrator.*
 
@@ -880,25 +880,25 @@ sequenceDiagram
 
 ## 8. Configuration & Environment Variables
 
-### Backend Configuration (`epyxis-backend/.env`)
+### Backend Configuration (`Epyxmerkl-backend/.env`)
 
 | Variable Name | Required | Default / Fallback | Description |
 | :--- | :---: | :--- | :--- |
 | `PORT` | Optional | `5000` | Port on which the Express HTTP server listens. |
-| `MONGO_URI` | Optional | *MongoMemoryServer instance* | Connection string to MongoDB cluster (e.g. `mongodb://localhost:27017/epyxis`). |
-| `JWT_SECRET` | Recommended | `epyxis_jwt_sec_8f94a73b2e61c50d...` | High-entropy secret key for signing user session tokens. |
+| `MONGO_URI` | Optional | *MongoMemoryServer instance* | Connection string to MongoDB cluster (e.g. `mongodb://localhost:27017/Epyxmerkl`). |
+| `JWT_SECRET` | Recommended | `epyxmerkl_jwt_sec_8f94a73b2e61c50d...` | High-entropy secret key for signing user session tokens. |
 | `NODE_ENV` | Optional | `development` | Runtime environment mode (`development` vs `production`). |
 
-### Agent Constants (`EpyxisAgentService/AgentConfig.cs`)
+### Agent Constants (`EpyxmerklAgentService/AgentConfig.cs`)
 
 | Constant | Hardcoded Default | Operational Purpose |
 | :--- | :--- | :--- |
-| `BackendBaseUrl` | `http://localhost:5000` | Base URL of the Epyxis Backend server. |
-| `PipeName` | `EpyxisAgentIPC` | Named pipe address (`\\.\pipe\EpyxisAgentIPC`). |
+| `BackendBaseUrl` | `http://localhost:5000` | Base URL of the Epyxmerkl Backend server. |
+| `PipeName` | `EpyxmerklAgentIPC` | Named pipe address (`\\.\pipe\EpyxmerklAgentIPC`). |
 | `StatusPollIntervalSeconds`| `60` | Check-in frequency for `StatusPoller` to query `/api/devices/me/status`. |
-| `RegistryRoot` | `SOFTWARE\Epyxis\Agent` | Registry location under `HKEY_LOCAL_MACHINE`. |
+| `RegistryRoot` | `SOFTWARE\Epyxmerkl\Agent` | Registry location under `HKEY_LOCAL_MACHINE`. |
 
-### Frontend Configuration (`epyxis-app/src/config/firebase.js`)
+### Frontend Configuration (`Epyxmerkl-app/src/config/firebase.js`)
 
 Firebase initialization parameters for enterprise Google SSO integration. In production release mode, users authenticate via registered enterprise Google accounts or direct workspace email/password credentials, with strict JWT verification and zero mock personas or dummy session fallbacks.
 
@@ -942,7 +942,7 @@ start-system.bat
 
 #### 1. Backend Server
 ```bash
-cd epyxis-backend
+cd Epyxmerkl-backend
 npm install
 npm run dev
 # Server boots at http://localhost:5000
@@ -951,7 +951,7 @@ npm run dev
 
 #### 2. Frontend Web Application
 ```bash
-cd epyxis-app
+cd Epyxmerkl-app
 npm install
 npm run dev
 # Vite dev server runs at http://localhost:5173
@@ -961,27 +961,27 @@ npm run dev
 
 ##### Run the Tray Application:
 ```powershell
-cd epyxis-agent
-dotnet run --project EpyxisAgentTray/EpyxisAgentTray.csproj
+cd Epyxmerkl-agent
+dotnet run --project EpyxmerklAgentTray/EpyxmerklAgentTray.csproj
 ```
 
 ##### Run or Debug the Background Service (Console Mode):
 ```powershell
-cd epyxis-agent
-dotnet run --project EpyxisAgentService/EpyxisAgentService.csproj
+cd Epyxmerkl-agent
+dotnet run --project EpyxmerklAgentService/EpyxmerklAgentService.csproj
 ```
 
 ##### Install as a Permanent Windows Service (Elevated Administrator PowerShell):
 ```powershell
 # Publish the service binary
-cd o:\EpyXis\epyxis-agent\EpyxisAgentService
-dotnet publish -c Release -r win-x64 --self-contained false -o C:\EpyxisAgent
+cd o:\Epyxmerkl\Epyxmerkl-agent\EpyxmerklAgentService
+dotnet publish -c Release -r win-x64 --self-contained false -o C:\EpyxmerklAgent
 
 # Register with Windows Service Control Manager (SCM)
-sc.exe create EpyxisAgentService binPath= "C:\EpyxisAgent\EpyxisAgentService.exe" start= auto
+sc.exe create EpyxmerklAgentService binPath= "C:\EpyxmerklAgent\EpyxmerklAgentService.exe" start= auto
 
 # Start the service
-sc.exe start EpyxisAgentService
+sc.exe start EpyxmerklAgentService
 ```
 
 ---
@@ -989,24 +989,24 @@ sc.exe start EpyxisAgentService
 ## 10. Repository Directory Structure
 
 ```
-o:\EpyXis
-├── EPYXIS.png                          # Master repository banner & architectural visual
+o:\Epyxmerkl
+├── Epyxmerkl.png                          # Master repository banner & architectural visual
 ├── desktop.mp4                         # Cinematic video background asset for SOC dashboard
-├── epyxis_mobile_post.jpg              # Mobile orientation visual asset
+├── epyxmerkl_mobile_post.jpg              # Mobile orientation visual asset
 ├── package.json                        # Root npm workspace configuration & orchestration scripts
 ├── start-system.bat                    # Windows Batch multi-process launcher
 ├── start-system.ps1                    # PowerShell multi-process launcher with -SkipAgent support
 │
-├── epyxis-agent/                       # .NET 8 Windows Endpoint Agent Solution
-│   ├── EpyxisAgent.sln                 # Visual Studio multi-project solution
-│   ├── EpyxisAgentService/             # Windows Service Daemon Project (LocalSystem)
-│   │   ├── EpyxisAgentService.csproj   # Worker SDK project targeting net8.0-windows
+├── Epyxmerkl-agent/                       # .NET 8 Windows Endpoint Agent Solution
+│   ├── EpyxmerklAgent.sln                 # Visual Studio multi-project solution
+│   ├── EpyxmerklAgentService/             # Windows Service Daemon Project (LocalSystem)
+│   │   ├── EpyxmerklAgentService.csproj   # Worker SDK project targeting net8.0-windows
 │   │   ├── Program.cs                  # Windows Service host bootstrap
 │   │   ├── AgentService.cs             # BackgroundService lifecycle & event coordinator
 │   │   ├── AgentConfig.cs              # Central service constants (URL, Pipe, Intervals)
 │   │   ├── EnrollmentManager.cs        # DPAPI CryptProtectData & /api/devices/enroll handler
-│   │   ├── IpcServer.cs                # Secure Named Pipe listener (EpyxisAgentIPC)
-│   │   ├── RegistryState.cs            # HKLM\SOFTWARE\Epyxis\Agent read/write abstractions
+│   │   ├── IpcServer.cs                # Secure Named Pipe listener (EpyxmerklAgentIPC)
+│   │   ├── RegistryState.cs            # HKLM\SOFTWARE\Epyxmerkl\Agent read/write abstractions
 │   │   ├── StatusPoller.cs             # 60-second periodic /api/devices/me/status poller
 │   │   ├── PrivacyEngine.cs            # Strict telemetry DTO serialization boundary
 │   │   └── Modules/
@@ -1014,8 +1014,8 @@ o:\EpyXis
 │   │       ├── TrustEngine.cs          # WinVerifyTrust & Authenticode zero-trust scorer
 │   │       └── ProcessInfo.cs          # Cross-module process metadata contract
 │   │
-│   └── EpyxisAgentTray/                # WinForms System Tray Desktop Application
-│       ├── EpyxisAgentTray.csproj      # WinExe project targeting net8.0-windows
+│   └── EpyxmerklAgentTray/                # WinForms System Tray Desktop Application
+│       ├── EpyxmerklAgentTray.csproj      # WinExe project targeting net8.0-windows
 │       ├── Program.cs                  # Desktop application entry point & first-run gate
 │       ├── TrayApp.cs                  # NotifyIcon application context & context menu
 │       ├── IpcClient.cs                # Named Pipe client communicating with service
@@ -1026,9 +1026,9 @@ o:\EpyXis
 │       │   ├── AgentStatusForm.cs      # Live endpoint posture & check-in inspector
 │       │   └── MonitoringInfoForm.cs   # Transparency disclosure breakdown form
 │       └── Resources/
-│           └── EpyxisIcon.ico          # Application system tray icon
+│           └── EpyxmerklIcon.ico          # Application system tray icon
 │
-├── epyxis-backend/                     # Node.js & Express 5 Backend Microservice
+├── Epyxmerkl-backend/                     # Node.js & Express 5 Backend Microservice
 │   ├── package.json                    # Backend dependencies (express 5, mongoose 9, helmet)
 │   ├── index.js                        # Express server entry point & route mounting
 │   └── src/
@@ -1061,7 +1061,7 @@ o:\EpyXis
 │           ├── team.js                 # User invitations, temporary passwords, audit trail
 │           └── tenants.js              # Trusted publishers allowlist & security settings
 │
-└── epyxis-app/                         # React 19 Frontend Web Application
+└── Epyxmerkl-app/                         # React 19 Frontend Web Application
     ├── package.json                    # Frontend dependencies (React 19, Three.js, Vite 8)
     ├── vite.config.js                  # Vite configuration with @tailwindcss/vite
     ├── index.html                      # HTML5 root shell
@@ -1099,7 +1099,7 @@ o:\EpyXis
             ├── common/
             │   ├── HeaderNavbar.jsx    # Sticky navigation bar with route indicators
             │   ├── MobileBlocker.jsx   # Desktop experience preservation overlay
-            │   ├── SplashScreen.jsx    # Cinematic Epyxis logo introductory animation
+            │   ├── SplashScreen.jsx    # Cinematic Epyxmerkl logo introductory animation
             │   ├── RbacGuardModal.jsx  # Unauthorized security barrier modal
             │   └── BackgroundVideo.jsx # Hardware-accelerated ambient video canvas
             └── dashboard/
@@ -1129,5 +1129,5 @@ o:\EpyXis
 ---
 
 <p align="center">
-  <strong>Epyxis Precision Endpoint Security</strong> • <em>Designed for Trust. Built for Clarity.</em>
+  <strong>Epyxmerkl Precision Endpoint Security</strong> • <em>Designed for Trust. Built for Clarity.</em>
 </p>
